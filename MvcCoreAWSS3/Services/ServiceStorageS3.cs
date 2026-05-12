@@ -55,5 +55,11 @@ namespace MvcCoreAWSS3.Services
                 return ficheros;
             }
         }
+
+        public async Task<Stream> GetPrivateFileAsync(string fileName )
+        {
+            GetObjectResponse response = await this.clienteS3.GetObjectAsync(this.BucketName, fileName);
+            return response.ResponseStream;
+        }
     }
 }
